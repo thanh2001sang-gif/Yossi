@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Haianhem Editor - Photo Editor</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Haianhem Editor</h1>
+            <p class="subtitle">Photo Editor</p>
+        </header>
+
+        <div class="main-content">
+            <!-- Sidebar Control Panel -->
+            <aside class="sidebar">
+                <div class="control-section">
+                    <h2>Upload Image</h2>
+                    <input type="file" id="imageInput" accept="image/*" class="file-input">
+                    <label for="imageInput" class="file-label">Choose Image</label>
+                </div>
+
+                <div class="control-section">
+                    <h2>History</h2>
+                    <div class="control-item">
+                        <button id="undoBtn" class="btn" disabled>Undo</button>
+                    </div>
+                    <div class="control-item">
+                        <button id="redoBtn" class="btn" disabled>Redo</button>
+                    </div>
+                </div>
+
+                <div class="control-section">
+                    <h2>Zoom</h2>
+                    <div class="control-item">
+                        <label for="zoomSlider">Zoom: <span id="zoomValue">100</span>%</label>
+                        <input type="range" id="zoomSlider" min="25" max="400" value="100" class="slider">
+                    </div>
+                </div>
+
+                <div class="control-section">
+                    <h2>Basic Adjustments</h2>
+                    
+                    <div class="control-item">
+                        <label for="brightness">Brightness: <span id="brightnessValue">100</span>%</label>
+                        <input type="range" id="brightness" min="0" max="200" value="100" class="slider">
+                    </div>
+
+                    <div class="control-item">
+                        <label for="contrast">Contrast: <span id="contrastValue">100</span>%</label>
+                        <input type="range" id="contrast" min="0" max="200" value="100" class="slider">
+                    </div>
+
+                    <div class="control-item">
+                        <label for="blur">Blur: <span id="blurValue">0</span>px</label>
+                        <input type="range" id="blur" min="0" max="20" value="0" class="slider">
+                    </div>
+
+                    <div class="control-item">
+                        <label for="grayscale">Grayscale: <span id="grayscaleValue">0</span>%</label>
+                        <input type="range" id="grayscale" min="0" max="100" value="0" class="slider">
+                    </div>
+
+                    <div class="control-item">
+                        <label for="saturation">Saturation: <span id="saturationValue">100</span>%</label>
+                        <input type="range" id="saturation" min="0" max="200" value="100" class="slider">
+                    </div>
+
+                    <div class="control-item">
+                        <label for="hue">Hue: <span id="hueValue">0</span>°</label>
+                        <input type="range" id="hue" min="-180" max="180" value="0" class="slider">
+                    </div>
+                </div>
+
+                <div class="control-section">
+                    <h2>Filter Presets</h2>
+                    <div class="control-item">
+                        <button id="filterWarm" class="btn btn-filter">Warm</button>
+                    </div>
+                    <div class="control-item">
+                        <button id="filterCold" class="btn btn-filter">Cold</button>
+                    </div>
+                    <div class="control-item">
+                        <button id="filterCinematic" class="btn btn-filter">Cinematic</button>
+                    </div>
+                    <div class="control-item">
+                        <button id="filterVintage" class="btn btn-filter">Vintage</button>
+                    </div>
+                </div>
+
+                <div class="control-section">
+                    <h2>Transformations</h2>
+                    
+                    <div class="control-item">
+                        <button id="flipHorizontal" class="btn">Flip Horizontal</button>
+                    </div>
+
+                    <div class="control-item">
+                        <button id="rotate90" class="btn">Rotate 90°</button>
+                    </div>
+
+                    <div class="control-item">
+                        <button id="rotate180" class="btn">Rotate 180°</button>
+                    </div>
+
+                    <div class="control-item">
+                        <label for="rotateCustom">Custom Rotation: <span id="rotateValue">0</span>°</label>
+                        <input type="range" id="rotateCustom" min="-180" max="180" value="0" class="slider">
+                    </div>
+                </div>
+
+                <div class="control-section">
+                    <h2>Crop Tool</h2>
+                    <div class="control-item">
+                        <button id="cropBtn" class="btn">Enable Crop</button>
+                    </div>
+                    <div class="control-item">
+                        <label>Preset Ratios:</label>
+                        <select id="cropRatio" class="select-input">
+                            <option value="free">Free</option>
+                            <option value="1:1">1:1</option>
+                            <option value="4:3">4:3</option>
+                            <option value="16:9">16:9</option>
+                        </select>
+                    </div>
+                    <div class="control-item">
+                        <button id="applyCropBtn" class="btn btn-primary" style="display: none;">Apply Crop</button>
+                    </div>
+                    <div class="control-item">
+                        <button id="cancelCropBtn" class="btn btn-secondary" style="display: none;">Cancel Crop</button>
+                    </div>
+                </div>
+
+                <div class="control-section">
+                    <h2>Text Tool</h2>
+                    <div class="control-item">
+                        <input type="text" id="textInput" placeholder="Enter text" class="text-input">
+                    </div>
+                    <div class="control-item">
+                        <label for="textSize">Size: <span id="textSizeValue">24</span>px</label>
+                        <input type="range" id="textSize" min="12" max="72" value="24" class="slider">
+                    </div>
+                    <div class="control-item">
+                        <label for="textColor">Color:</label>
+                        <input type="color" id="textColor" value="#000000" class="color-input">
+                    </div>
+                    <div class="control-item">
+                        <label for="textFont">Font:</label>
+                        <select id="textFont" class="select-input">
+                            <option value="Arial">Arial</option>
+                            <option value="Times New Roman">Times New Roman</option>
+                            <option value="Courier New">Courier New</option>
+                            <option value="Georgia">Georgia</option>
+                            <option value="Verdana">Verdana</option>
+                        </select>
+                    </div>
+                    <div class="control-item">
+                        <label>
+                            <input type="checkbox" id="textBold"> Bold
+                        </label>
+                        <label>
+                            <input type="checkbox" id="textItalic"> Italic
+                        </label>
+                    </div>
+                    <div class="control-item">
+                        <button id="addTextBtn" class="btn">Add Text</button>
+                    </div>
+                </div>
+
+                <div class="control-section">
+                    <h2>Stickers</h2>
+                    <div class="control-item">
+                        <input type="file" id="stickerInput" accept="image/png" class="file-input">
+                        <label for="stickerInput" class="file-label">Add PNG Sticker</label>
+                    </div>
+                </div>
+
+                <div class="control-section">
+                    <h2>Export</h2>
+                    <div class="control-item">
+                        <button id="exportPNG" class="btn btn-primary">Export as PNG</button>
+                    </div>
+                    <div class="control-item">
+                        <button id="exportJPG" class="btn btn-primary">Export as JPG</button>
+                    </div>
+                    <div class="control-item">
+                        <button id="reset" class="btn btn-secondary">Reset All</button>
+                    </div>
+                </div>
+            </aside>
+
+            <!-- Preview Area -->
+            <main class="preview-area">
+                <div class="canvas-container" id="canvasContainer">
+                    <canvas id="previewCanvas"></canvas>
+                    <canvas id="overlayCanvas"></canvas>
+                    <div id="placeholder" class="placeholder">
+                        <p>Upload an image to start editing</p>
+                    </div>
+                </div>
+            </main>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
